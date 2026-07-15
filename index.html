@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zw_scan — Receipt Ledger</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #101b2d;
+  --bg-panel: #16233b;
+  --bg-panel-2: #1c2c48;
+  --paper: #ede6d6;
+  --paper-dim: #ddd3bd;
+  --ink: #ede6d6;
+  --ink-dim: #a7b0c2;
+  --ink-dark: #241e12;
+  --brass: #c9a227;
+  --brass-dim: #8c7220;
+  --stamp-green: #3c6e47;
+  --stamp-red: #8b3a3a;
+  --line: rgba(237,230,214,0.14);
+  --radius: 3px;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(201,162,39,0.06), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(60,110,71,0.08), transparent 45%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding: 32px 20px 80px;
+}
+
+.wrap{ max-width: 1080px; margin: 0 auto; }
+
+header{ margin-bottom: 36px; display:flex; justify-content: space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+h1{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 46px);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+header p.sub{
+  color: var(--ink-dim);
+  font-size: 15px;
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.5;
+}
+.account-chip{
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-dim);
+  border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px;
+  display:flex; align-items:center; gap:10px; white-space:nowrap;
+}
+.account-chip button{
+  background:none; border:none; color: var(--brass); cursor:pointer; font-family: var(--font-mono); font-size:12px; text-decoration:underline; padding:0;
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 860px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+.panel{
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.panel + .panel{ margin-top: 24px; }
+
+.panel h2{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  margin: 0 0 4px;
+}
+.panel .hint{
+  color: var(--ink-dim);
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.dropzone{
+  border: 1.5px dashed var(--brass-dim);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+  background: rgba(201,162,39,0.03);
+}
+.dropzone:hover, .dropzone.drag{
+  border-color: var(--brass);
+  background: rgba(201,162,39,0.08);
+}
+.dropzone svg{ width: 30px; height: 30px; margin-bottom: 10px; opacity: 0.85; }
+.dropzone .dz-title{ font-size: 14.5px; font-weight: 500; }
+.dropzone .dz-sub{ font-size: 12.5px; color: var(--ink-dim); margin-top: 4px; }
+input[type=file]{ display:none; }
+
+.ocr-status{
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--brass);
+  display: none;
+}
+.ocr-status.show{ display: block; }
+.ocr-bar-track{
+  height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 6px; overflow: hidden;
+}
+.ocr-bar-fill{
+  height: 100%; width: 0%; background: var(--brass); transition: width .2s ease;
+}
+
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.form-grid .full{ grid-column: 1 / -1; }
+label{
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+}
+input[type=text], input[type=date], input[type=number], input[type=email], input[type=password], select, textarea{
+  width: 100%;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+select{ appearance: none; }
+textarea{ resize: vertical; min-height: 54px; font-size: 13px; }
+input:focus, select:focus, textarea:focus{
+  outline: none;
+  border-color: var(--brass);
+}
+
+.raw-ocr{ margin-top: 14px; }
+.raw-ocr summary{ cursor: pointer; font-size: 12.5px; color: var(--ink-dim); font-family: var(--font-mono); }
+.raw-ocr pre{
+  white-space: pre-wrap; font-size: 12px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 10px; color: var(--ink-dim); max-height: 140px; overflow: auto; margin-top: 8px;
+}
+
+.btn{
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.03em; padding: 11px 20px;
+  border-radius: var(--radius); border: 1px solid transparent; cursor: pointer;
+  transition: transform .1s ease, opacity .15s ease;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-primary{ background: var(--brass); color: var(--ink-dark); font-weight: 600; }
+.btn-primary:hover{ opacity: 0.92; }
+.btn-primary:disabled{ opacity: 0.4; cursor: not-allowed; }
+.btn-ghost{ background: transparent; border-color: var(--line); color: var(--ink-dim); }
+.btn-ghost:hover{ color: var(--ink); border-color: var(--ink-dim); }
+.form-actions{ margin-top: 18px; display:flex; gap:10px; align-items:center; }
+
+.tally-row{ display:flex; justify-content: space-between; align-items:baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.tally-row:last-of-type{ border-bottom: none; }
+.tally-row .cat{ color: var(--ink); }
+.tally-row .amt{ font-family: var(--font-mono); color: var(--ink-dim); }
+.tally-bar-track{ height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-top: 4px; overflow: hidden; grid-column: 1/-1; }
+.tally-bar-fill{ height: 100%; background: var(--stamp-green); border-radius: 2px; }
+.tally-item{ padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tally-item:last-child{ border-bottom: none; }
+
+.grand-total{ margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--brass-dim); display:flex; justify-content: space-between; align-items: baseline; }
+.grand-total .label{ font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); }
+.grand-total .value{ font-family: var(--font-mono); font-size: 24px; color: var(--brass); font-weight: 600; }
+
+.tabs{ display:flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 16px; }
+.tab{
+  font-family: var(--font-mono); font-size: 12px; padding: 7px 13px; border: 1px solid var(--line);
+  border-radius: 20px; cursor: pointer; color: var(--ink-dim); background: transparent;
+}
+.tab.active{ border-color: var(--brass); color: var(--brass); background: rgba(201,162,39,0.08); }
+
+.entry{
+  position: relative; background: var(--paper); color: var(--ink-dark); border-radius: var(--radius);
+  padding: 16px 18px; margin-bottom: 12px; display: grid; grid-template-columns: 1fr auto auto;
+  gap: 6px 16px; align-items: center; box-shadow: 0 1px 0 rgba(0,0,0,0.2); animation: settle .35s ease;
+}
+@keyframes settle{ from{ opacity:0; transform: translateY(6px) rotate(-0.4deg); } to{ opacity:1; transform: translateY(0) rotate(0); } }
+.entry .vendor{ font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.entry .meta{ grid-column: 1; font-size: 12px; color: #5c5240; font-family: var(--font-mono); }
+.entry .amount{ font-family: var(--font-mono); font-size: 17px; font-weight: 600; text-align:right; }
+.entry .cat-stamp{
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1.5px dashed var(--stamp-green); color: var(--stamp-green); padding: 3px 8px; border-radius: 3px;
+  transform: rotate(-3deg); white-space: nowrap; justify-self: end;
+}
+.entry .row-actions{ grid-column: 1 / -1; display: flex; gap: 12px; margin-top: 4px; flex-wrap:wrap; }
+.row-actions button{ background: none; border: none; cursor: pointer; font-family: var(--font-mono); font-size: 11px; color: #7a6f57; text-decoration: underline; padding: 0; }
+.row-actions button:hover{ color: var(--stamp-red); }
+
+.empty-state{ text-align: center; padding: 50px 20px; color: var(--ink-dim); border: 1px dashed var(--line); border-radius: var(--radius); }
+.empty-state .glyph{ font-size: 26px; margin-bottom: 10px; }
+.empty-state p{ font-size: 13.5px; max-width: 320px; margin: 6px auto 0; line-height: 1.5; }
+
+footer{ margin-top: 28px; display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 12px; }
+.privacy-note{ font-size: 12px; color: var(--ink-dim); font-family: var(--font-mono); }
+
+.toast{
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--brass); color: var(--ink-dark); font-family: var(--font-mono); font-size: 13px;
+  padding: 10px 18px; border-radius: var(--radius); opacity: 0; pointer-events:none;
+  transition: all .25s ease; box-shadow: 0 6px 20px rgba(0,0,0,0.3); z-index: 400;
+}
+.toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.image-note{ margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--stamp-green); display: none; align-items: center; gap: 8px; }
+.image-note.show{ display: flex; }
+.image-note img{ width: 34px; height: 34px; object-fit: cover; border-radius: 3px; }
+
+.entry-thumb{ width: 40px; height: 40px; object-fit: cover; border-radius: 3px; cursor: pointer; border: 1px solid rgba(0,0,0,0.15); }
+
+.img-modal{ position: fixed; inset: 0; background: rgba(16,27,45,0.88); display: none; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
+.img-modal.show{ display: flex; }
+.img-modal-inner{
+  background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; max-width: 92vw; max-height: 90vh; display: flex; flex-direction: column; gap: 14px; align-items: center;
+}
+.img-modal-inner img{ max-width: 100%; max-height: 62vh; border-radius: var(--radius); display: block; }
+.modal-top{ width: 100%; display: flex; justify-content: flex-end; }
+.modal-close{ background: none; border: none; color: var(--ink-dim); cursor: pointer; font-family: var(--font-mono); font-size: 12px; }
+.modal-close:hover{ color: var(--ink); }
+
+/* Auth screen */
+.auth-screen{
+  position: fixed; inset:0; background: var(--bg); display:flex; align-items:center; justify-content:center;
+  z-index: 500; padding: 20px;
+}
+.auth-box{ background: var(--bg-panel); border:1px solid var(--line); border-radius: var(--radius); padding: 32px; max-width: 380px; width:100%; }
+.auth-box h2{ font-family: var(--font-display); font-size:22px; margin: 6px 0 6px; }
+.auth-box label{ margin-top:14px; }
+.auth-actions{ display:flex; gap:10px; margin-top:18px; }
+.auth-actions .btn{ flex:1; }
+.auth-msg{ margin-top:12px; font-size:12.5px; color: var(--ink-dim); font-family: var(--font-mono); min-height:16px; }
+.auth-msg.error{ color: var(--stamp-red); }
+.auth-msg.success{ color: var(--stamp-green); }
+</style>
+</head>
+<body>
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-box">
+    <div class="eyebrow">zw_scan · sign in</div>
+    <h2>Your receipts, only for you</h2>
+    <p class="hint">Sign up once, then log in with the same email on every device.</p>
+    <label>Email</label>
+    <input type="email" id="authEmail" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="authPassword" placeholder="At least 6 characters">
+    <div class="auth-actions">
+      <button class="btn btn-primary" id="signInBtn">Log in</button>
+      <button class="btn btn-ghost" id="signUpBtn">Sign up</button>
+    </div>
+    <p class="auth-msg" id="authMsg"></p>
+  </div>
+</div>
+
+<div class="wrap" id="appShell" style="display:none;">
+  <header>
+    <div>
+      <div class="eyebrow">zw_scan · document ledger</div>
+      <h1>Receipts in, order out.</h1>
+      <p class="sub">Snap or upload a receipt, let it read the text, sort it into a category, and keep a running tally — synced securely to your account.</p>
+    </div>
+    <div class="account-chip">
+      <span id="userEmailLabel"></span>
+      <button id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <h2>Add a receipt</h2>
+        <p class="hint">Capture with your camera or upload an image. You can also skip straight to the form below.</p>
+
+        <div class="dropzone" id="dropzone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <div class="dz-title">Tap to capture or upload a receipt</div>
+          <div class="dz-sub">JPG, PNG — text is read automatically</div>
+          <input type="file" id="fileInput" accept="image/*" capture="environment">
+        </div>
+
+        <div class="ocr-status" id="ocrStatus">
+          Reading receipt…
+          <div class="ocr-bar-track"><div class="ocr-bar-fill" id="ocrBar"></div></div>
+        </div>
+
+        <div class="raw-ocr" id="rawOcrWrap" style="display:none;">
+          <details>
+            <summary>Show extracted text</summary>
+            <pre id="rawOcrText"></pre>
+          </details>
+        </div>
+
+        <div class="image-note" id="imageNote">
+          <img id="imageNoteThumb" src="" alt="">
+          <span>Receipt image attached — it'll be saved with this entry</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="full">
+            <label>Vendor / Description</label>
+            <input type="text" id="fVendor" placeholder="e.g. Guardian Pharmacy">
+          </div>
+          <div>
+            <label>Date</label>
+            <input type="date" id="fDate">
+          </div>
+          <div>
+            <label>Amount (RM)</label>
+            <input type="number" id="fAmount" step="0.01" placeholder="0.00">
+          </div>
+          <div class="full">
+            <label>Category</label>
+            <select id="fCategory">
+              <option value="Medical">Medical</option>
+              <option value="Education">Education</option>
+              <option value="Lifestyle">Lifestyle (books, gadgets, gym, internet)</option>
+              <option value="EPF / Insurance">EPF / Insurance</option>
+              <option value="Childcare">Childcare</option>
+              <option value="Business Expense">Business Expense</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Notes</label>
+            <textarea id="fNotes" placeholder="Optional — anything worth remembering about this one"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveBtn">Save receipt</button>
+          <button class="btn btn-ghost" id="clearBtn">Clear form</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Ledger tally</h2>
+        <p class="hint">Running totals by category</p>
+        <div id="tallyList"></div>
+        <div class="grand-total">
+          <span class="label">Total recorded</span>
+          <span class="value" id="grandTotal">RM 0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="entriesList"></div>
+
+  <footer>
+    <span class="privacy-note">Synced securely to your account only — nobody else can see this.</span>
+    <button class="btn btn-ghost" id="exportBtn">Export CSV</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="img-modal" id="imgModal">
+  <div class="img-modal-inner">
+    <div class="modal-top"><button class="modal-close" id="modalClose">✕ Close</button></div>
+    <img id="modalImg" src="" alt="Receipt image">
+    <button class="btn btn-primary" id="modalDownload">Download image</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://yruinnhfowywonjoclkt.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlydWlubmhmb3d5d29uam9jbGt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwMTI2NDcsImV4cCI6MjA5OTU4ODY0N30.7-Rwq5KfN0vTswTRezjnFBachJSdmkm3-cNIlrT0y7c";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const CATEGORIES = ["Medical","Education","Lifestyle","EPF / Insurance","Childcare","Business Expense","Other"];
+let entries = [];
+let activeFilter = "All";
+let currentImage = null;
+let editingId = null;
+let currentUserId = null;
+let realtimeChannel = null;
+
+const el = id => document.getElementById(id);
+const toast = (msg) => {
+  const t = el('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+};
+
+/* ---------- Auth ---------- */
+
+function showAuthMsg(msg, type){
+  const m = el('authMsg');
+  m.textContent = msg;
+  m.className = 'auth-msg' + (type ? ' '+type : '');
+}
+
+async function handleSignUp(){
+  const email = el('authEmail').value.trim();
+  const password = el('authPassword').value;
+  if(!email || password.length < 6){ showAuthMsg('Enter an email and a password of at least 6 characters.', 'error'); return; }
+  showAuthMsg('Creating account…');
+  const { data, error } = await db.auth.signUp({ email, password });
+  if(error){ showAuthMsg(error.message, 'error'); return; }
+  if(data.session){
+    onLoggedIn(data.session);
+  }else{
+    showAuthMsg('Account created — check your email to confirm, then log in.', 'success');
+  }
+}
+
+async function handleSignIn(){
+  const email = el('authEmail').value.trim();
+  const password = el('authPassword').value;
+  if(!email || !password){ showAuthMsg('Enter your email and password.', 'error'); return; }
+  showAuthMsg('Logging in…');
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
+  if(error){ showAuthMsg(error.message, 'error'); return; }
+  onLoggedIn(data.session);
+}
+
+async function handleLogOut(){
+  await db.auth.signOut();
+  if(realtimeChannel){ db.removeChannel(realtimeChannel); realtimeChannel = null; }
+  currentUserId = null;
+  entries = [];
+  el('appShell').style.display = 'none';
+  el('authScreen').style.display = 'flex';
+  el('authEmail').value = ''; el('authPassword').value = '';
+  showAuthMsg('');
+}
+
+function onLoggedIn(session){
+  currentUserId = session.user.id;
+  el('authScreen').style.display = 'none';
+  el('appShell').style.display = 'block';
+  el('userEmailLabel').textContent = session.user.email;
+  subscribeRealtime();
+  loadEntries();
+}
+
+function subscribeRealtime(){
+  if(realtimeChannel) return;
+  realtimeChannel = db.channel('receipts-sync-' + currentUserId)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'receipts', filter: `user_id=eq.${currentUserId}` }, ()=>{
+      loadEntries();
+    })
+    .subscribe();
+}
+
+el('signInBtn').addEventListener('click', handleSignIn);
+el('signUpBtn').addEventListener('click', handleSignUp);
+el('logoutBtn').addEventListener('click', handleLogOut);
+
+(async ()=>{
+  const { data: { session } } = await db.auth.getSession();
+  if(session){ onLoggedIn(session); }
+})();
+
+/* ---------- Data ---------- */
+
+async function loadEntries(){
+  try{
+    const { data, error } = await db.from('receipts').select('*').order('date', { ascending: false });
+    if(error) throw error;
+    entries = (data||[]).map(r=>({
+      id: r.id, vendor: r.vendor, amount: r.amount, date: r.date,
+      category: r.category, notes: r.notes, image: r.image_url
+    }));
+  }catch(e){
+    toast("Couldn't reach the cloud — check your connection");
+    entries = [];
+  }
+  render();
+}
+
+async function uploadImage(dataUrl){
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  const fileName = `${currentUserId}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+  const { error } = await db.storage.from('receipt-images').upload(fileName, blob, { contentType: 'image/jpeg' });
+  if(error) throw error;
+  const { data } = db.storage.from('receipt-images').getPublicUrl(fileName);
+  return data.publicUrl;
+}
+
+function fmtMoney(n){ return "RM " + Number(n||0).toFixed(2); }
+
+function render(){
+  renderTabs();
+  renderTally();
+  renderEntries();
+}
+
+function renderTabs(){
+  const tabs = ["All", ...CATEGORIES];
+  el('tabs').innerHTML = tabs.map(c =>
+    `<button class="tab ${c===activeFilter?'active':''}" data-cat="${c}">${c}</button>`
+  ).join('');
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ activeFilter = btn.dataset.cat; render(); });
+  });
+}
+
+function renderTally(){
+  const totals = {};
+  CATEGORIES.forEach(c=>totals[c]=0);
+  let grand = 0;
+  entries.forEach(e=>{
+    totals[e.category] = (totals[e.category]||0) + Number(e.amount||0);
+    grand += Number(e.amount||0);
+  });
+  const max = Math.max(1, ...Object.values(totals));
+  el('tallyList').innerHTML = CATEGORIES.map(c=>{
+    const pct = grand>0 ? Math.round((totals[c]/max)*100) : 0;
+    return `<div class="tally-item">
+      <div class="tally-row"><span class="cat">${c}</span><span class="amt">${fmtMoney(totals[c])}</span></div>
+      <div class="tally-bar-track"><div class="tally-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+  el('grandTotal').textContent = fmtMoney(grand);
+}
+
+function renderEntries(){
+  const list = activeFilter==="All" ? entries : entries.filter(e=>e.category===activeFilter);
+  const container = el('entriesList');
+  if(list.length===0){
+    container.innerHTML = `<div class="empty-state">
+      <div class="glyph">📄</div>
+      <p>No receipts here yet. Upload one above, or add an entry by hand — this list fills in as you go.</p>
+    </div>`;
+    return;
+  }
+  const sorted = [...list].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  container.innerHTML = sorted.map(e=>`
+    <div class="entry" data-id="${e.id}">
+      <div class="vendor">${escapeHtml(e.vendor||'Untitled')}</div>
+      <div class="cat-stamp">${e.category}</div>
+      <div class="amount">${fmtMoney(e.amount)}</div>
+      <div class="meta">${e.date||'no date'}${e.notes? ' · '+escapeHtml(e.notes) : ''}</div>
+      <div></div><div></div>
+      <div class="row-actions">
+        ${e.image ? `<img class="entry-thumb" data-view="${e.id}" src="${e.image}" title="View receipt image">` : ''}
+        <button data-action="edit">Edit</button>
+        <button data-action="delete">Delete</button>
+        ${e.image ? `<button data-action="download-image">Download image</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+  container.querySelectorAll('[data-view]').forEach(img=>{
+    img.addEventListener('click', ()=> openImageModal(img.dataset.view));
+  });
+  container.querySelectorAll('[data-action="download-image"]').forEach(btn=>{
+    btn.addEventListener('click', (ev)=>{
+      const id = ev.target.closest('.entry').dataset.id;
+      downloadEntryImage(id);
+    });
+  });
+  container.querySelectorAll('[data-action="delete"]').forEach(btn=>{
+    btn.addEventListener('click', async (ev)=>{
+      const id = ev.target.closest('.entry').dataset.id;
+      try{
+        const { error } = await db.from('receipts').delete().eq('id', id);
+        if(error) throw error;
+        toast("Receipt deleted");
+        await loadEntries();
+      }catch(e){
+        toast("Couldn't delete — check your connection");
+      }
+    });
+  });
+  container.querySelectorAll('[data-action="edit"]').forEach(btn=>{
+    btn.addEventListener('click', (ev)=>{
+      const id = ev.target.closest('.entry').dataset.id;
+      const entry = entries.find(e=>e.id===id);
+      if(!entry) return;
+      el('fVendor').value = entry.vendor||'';
+      el('fDate').value = entry.date||'';
+      el('fAmount').value = entry.amount||'';
+      el('fCategory').value = entry.category||'Other';
+      el('fNotes').value = entry.notes||'';
+      currentImage = entry.image || null;
+      showImageNote(currentImage);
+      editingId = id;
+      window.scrollTo({top:0, behavior:'smooth'});
+      toast("Editing — save to update");
+    });
+  });
+}
+
+function showImageNote(dataUrl){
+  const note = el('imageNote');
+  if(dataUrl){
+    el('imageNoteThumb').src = dataUrl;
+    note.classList.add('show');
+  }else{
+    note.classList.remove('show');
+  }
+}
+
+function openImageModal(id){
+  const entry = entries.find(e=>e.id===id);
+  if(!entry || !entry.image) return;
+  el('modalImg').src = entry.image;
+  el('modalDownload').dataset.id = id;
+  el('imgModal').classList.add('show');
+}
+
+function downloadEntryImage(id){
+  const entry = entries.find(e=>e.id===id);
+  if(!entry || !entry.image) return;
+  const a = document.createElement('a');
+  a.href = entry.image;
+  const safeName = (entry.vendor||'receipt').replace(/[^a-z0-9]+/gi,'_');
+  a.download = `${safeName}-${entry.date||'undated'}.jpg`;
+  a.click();
+}
+
+el('modalClose').addEventListener('click', ()=> el('imgModal').classList.remove('show'));
+el('imgModal').addEventListener('click', (e)=>{
+  if(e.target.id==='imgModal') el('imgModal').classList.remove('show');
+});
+el('modalDownload').addEventListener('click', ()=>{
+  downloadEntryImage(el('modalDownload').dataset.id);
+});
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+el('saveBtn').addEventListener('click', async ()=>{
+  const vendor = el('fVendor').value.trim();
+  const amount = parseFloat(el('fAmount').value);
+  if(!vendor){ toast("Add a vendor or description first"); return; }
+  if(isNaN(amount) || amount<=0){ toast("Add a valid amount"); return; }
+
+  el('saveBtn').disabled = true;
+  el('saveBtn').textContent = "Saving…";
+  try{
+    let imageUrl = editingId ? (entries.find(e=>e.id===editingId)||{}).image || null : null;
+    if(currentImage && currentImage.startsWith('data:')){
+      imageUrl = await uploadImage(currentImage);
+    }
+
+    const record = {
+      user_id: currentUserId,
+      vendor, amount,
+      date: el('fDate').value || null,
+      category: el('fCategory').value,
+      notes: el('fNotes').value.trim(),
+      image_url: imageUrl
+    };
+
+    if(editingId){
+      const { error } = await db.from('receipts').update(record).eq('id', editingId);
+      if(error) throw error;
+      toast("Receipt updated");
+    }else{
+      const { error } = await db.from('receipts').insert(record);
+      if(error) throw error;
+      toast("Receipt saved");
+    }
+    editingId = null;
+    clearForm();
+    await loadEntries();
+  }catch(e){
+    toast("Couldn't save to cloud — check your connection");
+  }finally{
+    el('saveBtn').disabled = false;
+    el('saveBtn').textContent = "Save receipt";
+  }
+});
+
+function clearForm(){
+  el('fVendor').value=''; el('fDate').value=''; el('fAmount').value='';
+  el('fCategory').value='Medical'; el('fNotes').value='';
+  el('rawOcrWrap').style.display='none';
+  currentImage = null;
+  showImageNote(null);
+  editingId = null;
+}
+el('clearBtn').addEventListener('click', clearForm);
+
+const dropzone = el('dropzone');
+dropzone.addEventListener('click', ()=> el('fileInput').click());
+['dragover','dragenter'].forEach(evt=>{
+  dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.add('drag'); });
+});
+['dragleave','drop'].forEach(evt=>{
+  dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.remove('drag'); });
+});
+dropzone.addEventListener('drop', e=>{
+  const file = e.dataTransfer.files[0];
+  if(file) runOcr(file);
+});
+el('fileInput').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(file) runOcr(file);
+});
+
+function compressImage(file, maxWidth=1000, quality=0.72){
+  return new Promise((resolve, reject)=>{
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = ()=>{
+      let w = img.width, h = img.height;
+      if(w > maxWidth){
+        h = Math.round(h * (maxWidth / w));
+        w = maxWidth;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+async function runOcr(file){
+  try{
+    currentImage = await compressImage(file);
+    showImageNote(currentImage);
+  }catch(e){
+    currentImage = null;
+  }
+  const status = el('ocrStatus');
+  const bar = el('ocrBar');
+  status.classList.add('show');
+  bar.style.width = '0%';
+  try{
+    if(typeof Tesseract === 'undefined'){
+      throw new Error('OCR library unavailable');
+    }
+    if(!currentImage){
+      throw new Error('Image could not be processed');
+    }
+    const ocrPromise = Tesseract.recognize(currentImage, 'eng', {
+      logger: m=>{
+        if(m.status==='recognizing text' && m.progress!=null){
+          bar.style.width = Math.round(m.progress*100)+'%';
+        }
+      }
+    });
+    const timeoutPromise = new Promise((_, reject)=>
+      setTimeout(()=> reject(new Error('OCR timed out')), 25000)
+    );
+    const result = await Promise.race([ocrPromise, timeoutPromise]);
+    const text = result.data.text || '';
+    el('rawOcrText').textContent = text;
+    el('rawOcrWrap').style.display = 'block';
+    autofillFromText(text);
+    toast("Receipt read — check the fields below");
+  }catch(err){
+    toast("Couldn't read the image in time — fill in details by hand");
+  }finally{
+    status.classList.remove('show');
+  }
+}
+
+function autofillFromText(text){
+  const amountMatches = [...text.matchAll(/(?:RM|MYR)?\s?(\d{1,5}(?:[.,]\d{2}))/gi)].map(m=>parseFloat(m[1].replace(',','.')));
+  const totalLineMatch = text.split('\n').find(l=>/total/i.test(l));
+  let amount = null;
+  if(totalLineMatch){
+    const m = totalLineMatch.match(/(\d{1,5}(?:[.,]\d{2}))/);
+    if(m) amount = parseFloat(m[1].replace(',','.'));
+  }
+  if(amount==null && amountMatches.length){
+    amount = Math.max(...amountMatches);
+  }
+  if(amount!=null && !el('fAmount').value){
+    el('fAmount').value = amount.toFixed(2);
+  }
+
+  const dateMatch = text.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+  if(dateMatch && !el('fDate').value){
+    let [_, d, mo, y] = dateMatch;
+    if(y.length===2) y = '20'+y;
+    const dd = d.padStart(2,'0'), mm = mo.padStart(2,'0');
+    if(Number(mm)<=12){ el('fDate').value = `${y}-${mm}-${dd}`; }
+  }
+
+  const noiseWords = /^(tel|fax|jalan|jln|lot|block|blok|bandar|taman|persiaran|lorong|receipt|invoice|tax invoice|gst|sst|www|http|roc|no)\b/i;
+  const candidateLines = text.split('\n')
+    .map(l=>l.trim())
+    .filter(l=>l.length>2)
+    .slice(0, 10);
+  let vendorGuess = null;
+  for(const line of candidateLines){
+    if(/\b\d{5}\b/.test(line)) continue;
+    const words = line.match(/[A-Za-z]{3,}/g) || [];
+    if(words.length < 2) continue;
+    const cleaned = words.join(' ');
+    if(noiseWords.test(cleaned)) continue;
+    vendorGuess = cleaned;
+    break;
+  }
+  if(vendorGuess && !el('fVendor').value){
+    el('fVendor').value = vendorGuess.slice(0,60);
+  }
+}
+
+el('exportBtn').addEventListener('click', ()=>{
+  if(entries.length===0){ toast("No receipts to export yet"); return; }
+  const header = ['Date','Vendor','Category','Amount (RM)','Notes'];
+  const rows = entries.map(e=>[e.date||'', e.vendor||'', e.category||'', Number(e.amount||0).toFixed(2), (e.notes||'').replace(/,/g,';')]);
+  const csv = [header, ...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'zw_scan-receipts.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+el('fCategory').value = 'Medical';
+</script>
+</body>
+</html>
