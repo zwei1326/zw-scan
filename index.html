@@ -889,9 +889,10 @@ function autofillFromText(text){
 
 function extractItemsFromText(text){
   const items = [];
-  const lines = text.split('\n');
-  for(const raw of lines){
-    const line = raw.trim();
+  const lines = text.split('\n').map(l=>l.trim()).filter(Boolean);
+
+  // Pattern A: numbered single-line rows, e.g. "1. BIO BOTAVA (20X1LTR) 1 BTL 90.00 90.00"
+  for(const line of lines){
     const numbered = line.match(/^(\d{1,2})[.)]\s*(.+)/);
     if(!numbered) continue;
     const rest = numbered[2];
@@ -902,6 +903,20 @@ function extractItemsFromText(text){
     let desc = descMatch ? descMatch[1].trim() : rest.replace(/[\d.]+/g,'').trim();
     if(desc.length < 2 || desc.length > 60) continue;
     items.push({ desc, amt });
+  }
+  if(items.length) return items;
+
+  // Pattern B: description on its own line, with the item code/qty/price/total
+  // on the line directly below — common on till-roll style receipts (e.g. a
+  // product name like "PEAT MOSS ( KRONEN )" followed by "0443  1  43.00  43.00")
+  for(let i=0; i<lines.length-1; i++){
+    const descLine = lines[i];
+    const dataLine = lines[i+1];
+    const looksLikeDescription = /^[A-Za-z][A-Za-z\s()&'.\-]{2,45}$/.test(descLine);
+    const dataAmounts = [...dataLine.matchAll(/\d+\.\d{2}/g)].map(x=>parseFloat(x[0]));
+    if(looksLikeDescription && dataAmounts.length>=1){
+      items.push({ desc: descLine, amt: dataAmounts[dataAmounts.length-1] });
+    }
   }
   return items;
 }
