@@ -62,7 +62,7 @@ header p.sub{
   color: var(--ink-dim);
   font-size: 15px;
   margin: 0;
-  max-width: 520px;
+  max-width: 560px;
   line-height: 1.5;
 }
 .account-chip{
@@ -74,101 +74,48 @@ header p.sub{
   background:none; border:none; color: var(--brass); cursor:pointer; font-family: var(--font-mono); font-size:12px; text-decoration:underline; padding:0;
 }
 
-.grid{
-  display: grid;
-  grid-template-columns: 1.4fr 0.9fr;
-  gap: 24px;
-  align-items: start;
-}
-@media (max-width: 860px){
-  .grid{ grid-template-columns: 1fr; }
-}
+.grid{ display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 24px; align-items: start; }
+@media (max-width: 860px){ .grid{ grid-template-columns: 1fr; } }
 
-.panel{
-  background: var(--bg-panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-}
+.panel{ background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .panel + .panel{ margin-top: 24px; }
-
-.panel h2{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 19px;
-  margin: 0 0 4px;
-}
-.panel .hint{
-  color: var(--ink-dim);
-  font-size: 13px;
-  margin: 0 0 18px;
-}
+.panel h2{ font-family: var(--font-display); font-weight: 600; font-size: 19px; margin: 0 0 4px; }
+.panel .hint{ color: var(--ink-dim); font-size: 13px; margin: 0 0 18px; }
 
 .dropzone{
-  border: 1.5px dashed var(--brass-dim);
-  border-radius: var(--radius);
-  padding: 28px 20px;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color .15s ease, background .15s ease;
-  background: rgba(201,162,39,0.03);
+  border: 1.5px dashed var(--brass-dim); border-radius: var(--radius); padding: 28px 20px; text-align: center;
+  cursor: pointer; transition: border-color .15s ease, background .15s ease; background: rgba(201,162,39,0.03);
 }
-.dropzone:hover, .dropzone.drag{
-  border-color: var(--brass);
-  background: rgba(201,162,39,0.08);
-}
+.dropzone:hover, .dropzone.drag{ border-color: var(--brass); background: rgba(201,162,39,0.08); }
 .dropzone svg{ width: 30px; height: 30px; margin-bottom: 10px; opacity: 0.85; }
 .dropzone .dz-title{ font-size: 14.5px; font-weight: 500; }
 .dropzone .dz-sub{ font-size: 12.5px; color: var(--ink-dim); margin-top: 4px; }
 input[type=file]{ display:none; }
 
-.ocr-status{
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--brass);
-  display: none;
-}
+.ocr-status{ margin-top: 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--brass); display: none; }
 .ocr-status.show{ display: block; }
-.ocr-bar-track{
-  height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 6px; overflow: hidden;
-}
-.ocr-bar-fill{
-  height: 100%; width: 0%; background: var(--brass); transition: width .2s ease;
-}
+.ocr-bar-track{ height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.ocr-bar-fill{ height: 100%; width: 0%; background: var(--brass); transition: width .2s ease; }
 
-.form-grid{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 18px;
-}
+.form-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .form-grid .full{ grid-column: 1 / -1; }
 label{
-  display: block;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  margin-bottom: 6px;
-  font-family: var(--font-mono);
+  display: block; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink-dim); margin-bottom: 6px; font-family: var(--font-mono);
 }
 input[type=text], input[type=date], input[type=number], input[type=email], input[type=password], select, textarea{
-  width: 100%;
-  background: var(--bg-panel-2);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  border-radius: var(--radius);
-  padding: 10px 11px;
-  font-family: var(--font-body);
-  font-size: 14px;
+  width: 100%; background: var(--bg-panel-2); border: 1px solid var(--line); color: var(--ink);
+  border-radius: var(--radius); padding: 10px 11px; font-family: var(--font-body); font-size: 14px;
 }
 select{ appearance: none; }
 textarea{ resize: vertical; min-height: 54px; font-size: 13px; }
-input:focus, select:focus, textarea:focus{
-  outline: none;
-  border-color: var(--brass);
+input:focus, select:focus, textarea:focus{ outline: none; border-color: var(--brass); }
+
+.checkbox-row{
+  display:flex; align-items:center; gap:10px; font-size:12.5px; color: var(--ink-dim);
+  font-family: var(--font-body); text-transform:none; letter-spacing:normal; margin-top:4px;
 }
+.checkbox-row input{ width:auto; }
 
 .raw-ocr{ margin-top: 14px; }
 .raw-ocr summary{ cursor: pointer; font-size: 12.5px; color: var(--ink-dim); font-family: var(--font-mono); }
@@ -188,7 +135,17 @@ input:focus, select:focus, textarea:focus{
 .btn-primary:disabled{ opacity: 0.4; cursor: not-allowed; }
 .btn-ghost{ background: transparent; border-color: var(--line); color: var(--ink-dim); }
 .btn-ghost:hover{ color: var(--ink); border-color: var(--ink-dim); }
+.btn-small{ padding: 7px 12px; font-size: 12px; }
 .form-actions{ margin-top: 18px; display:flex; gap:10px; align-items:center; }
+
+/* Item rows */
+.item-row{ display:grid; grid-template-columns: 1fr 110px 30px; gap:8px; margin-bottom:8px; align-items:center; }
+.item-row input{ margin:0; }
+.item-remove{
+  background:none; border:none; color: var(--stamp-red); cursor:pointer; font-size:16px; padding:0;
+  width:28px; height:28px; display:flex; align-items:center; justify-content:center;
+}
+.items-total-hint{ font-family: var(--font-mono); font-size:11.5px; color: var(--ink-dim); margin-top:4px; }
 
 .tally-row{ display:flex; justify-content: space-between; align-items:baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
 .tally-row:last-of-type{ border-bottom: none; }
@@ -216,7 +173,7 @@ input:focus, select:focus, textarea:focus{
   gap: 6px 16px; align-items: center; box-shadow: 0 1px 0 rgba(0,0,0,0.2); animation: settle .35s ease;
 }
 @keyframes settle{ from{ opacity:0; transform: translateY(6px) rotate(-0.4deg); } to{ opacity:1; transform: translateY(0) rotate(0); } }
-.entry .vendor{ font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.entry .vendor{ font-family: var(--font-display); font-weight: 600; font-size: 16px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .entry .meta{ grid-column: 1; font-size: 12px; color: #5c5240; font-family: var(--font-mono); }
 .entry .amount{ font-family: var(--font-mono); font-size: 17px; font-weight: 600; text-align:right; }
 .entry .cat-stamp{
@@ -224,9 +181,16 @@ input:focus, select:focus, textarea:focus{
   border: 1.5px dashed var(--stamp-green); color: var(--stamp-green); padding: 3px 8px; border-radius: 3px;
   transform: rotate(-3deg); white-space: nowrap; justify-self: end;
 }
-.entry .row-actions{ grid-column: 1 / -1; display: flex; gap: 12px; margin-top: 4px; flex-wrap:wrap; }
+.capital-badge{
+  font-family: var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.05em;
+  background: var(--stamp-red); color:#fff; padding:2px 7px; border-radius:3px;
+}
+.entry .row-actions{ grid-column: 1 / -1; display: flex; gap: 12px; margin-top: 4px; flex-wrap:wrap; align-items:center; }
 .row-actions button{ background: none; border: none; cursor: pointer; font-family: var(--font-mono); font-size: 11px; color: #7a6f57; text-decoration: underline; padding: 0; }
 .row-actions button:hover{ color: var(--stamp-red); }
+.item-list{ grid-column: 1/-1; font-family: var(--font-mono); font-size:11.5px; color:#5c5240; border-top:1px dashed rgba(0,0,0,0.18); margin-top:6px; padding-top:6px; }
+.item-line{ display:flex; justify-content:space-between; padding:2px 0; }
+.seller-info{ grid-column:1/-1; font-size:11px; color:#7a6f57; font-family: var(--font-mono); }
 
 .empty-state{ text-align: center; padding: 50px 20px; color: var(--ink-dim); border: 1px dashed var(--line); border-radius: var(--radius); }
 .empty-state .glyph{ font-size: 26px; margin-bottom: 10px; }
@@ -260,11 +224,7 @@ footer{ margin-top: 28px; display:flex; justify-content: space-between; align-it
 .modal-close{ background: none; border: none; color: var(--ink-dim); cursor: pointer; font-family: var(--font-mono); font-size: 12px; }
 .modal-close:hover{ color: var(--ink); }
 
-/* Auth screen */
-.auth-screen{
-  position: fixed; inset:0; background: var(--bg); display:flex; align-items:center; justify-content:center;
-  z-index: 500; padding: 20px;
-}
+.auth-screen{ position: fixed; inset:0; background: var(--bg); display:flex; align-items:center; justify-content:center; z-index: 500; padding: 20px; }
 .auth-box{ background: var(--bg-panel); border:1px solid var(--line); border-radius: var(--radius); padding: 32px; max-width: 380px; width:100%; }
 .auth-box h2{ font-family: var(--font-display); font-size:22px; margin: 6px 0 6px; }
 .auth-box label{ margin-top:14px; }
@@ -299,7 +259,7 @@ footer{ margin-top: 28px; display:flex; justify-content: space-between; align-it
     <div>
       <div class="eyebrow">zw_scan · document ledger</div>
       <h1>Receipts in, order out.</h1>
-      <p class="sub">Snap or upload a receipt, let it read the text, sort it into a category, and keep a running tally — synced securely to your account.</p>
+      <p class="sub">Itemised receipts, seller details, and category tallies — built for LHDN-ready record keeping, synced securely to your account.</p>
     </div>
     <div class="account-chip">
       <span id="userEmailLabel"></span>
@@ -311,12 +271,12 @@ footer{ margin-top: 28px; display:flex; justify-content: space-between; align-it
     <div>
       <div class="panel">
         <h2>Add a receipt</h2>
-        <p class="hint">Capture with your camera or upload an image. You can also skip straight to the form below.</p>
+        <p class="hint">Capture with your camera or upload an image, then fill in the details LHDN expects to see.</p>
 
         <div class="dropzone" id="dropzone">
           <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
           <div class="dz-title">Tap to capture or upload a receipt</div>
-          <div class="dz-sub">JPG, PNG — text is read automatically</div>
+          <div class="dz-sub">JPG, PNG — vendor, date & total are read automatically</div>
           <input type="file" id="fileInput" accept="image/*" capture="environment">
         </div>
 
@@ -339,28 +299,60 @@ footer{ margin-top: 28px; display:flex; justify-content: space-between; align-it
 
         <div class="form-grid">
           <div class="full">
-            <label>Vendor / Description</label>
-            <input type="text" id="fVendor" placeholder="e.g. Guardian Pharmacy">
+            <label>Seller / Business Name</label>
+            <input type="text" id="fVendor" placeholder="e.g. Blitz Marketing Sdn Bhd">
+          </div>
+          <div>
+            <label>Seller Reg./Tax No. (optional)</label>
+            <input type="text" id="fSellerReg" placeholder="e.g. 199701013457">
           </div>
           <div>
             <label>Date</label>
             <input type="date" id="fDate">
           </div>
+          <div class="full">
+            <label>Seller Address (optional, for audit trail)</label>
+            <input type="text" id="fSellerAddress" placeholder="Business address on the receipt">
+          </div>
+          <div class="full">
+            <label>Buyer Name (optional — needed for high-value claims)</label>
+            <input type="text" id="fBuyerName" placeholder="Your name / business name as buyer">
+          </div>
+
+          <div class="full">
+            <label>Itemised Purchases (LHDN requires each item listed, not just a total)</label>
+            <div id="itemsList"></div>
+            <button type="button" class="btn btn-ghost btn-small" id="addItemBtn">+ Add item</button>
+          </div>
+
           <div>
-            <label>Amount (RM)</label>
+            <label>Total (RM)</label>
             <input type="number" id="fAmount" step="0.01" placeholder="0.00">
+            <div class="items-total-hint">Auto-fills from items above — adjust for rounding/discount if needed</div>
           </div>
           <div class="full">
             <label>Category</label>
             <select id="fCategory">
-              <option value="Medical">Medical</option>
-              <option value="Education">Education</option>
-              <option value="Lifestyle">Lifestyle (books, gadgets, gym, internet)</option>
-              <option value="EPF / Insurance">EPF / Insurance</option>
-              <option value="Childcare">Childcare</option>
-              <option value="Business Expense">Business Expense</option>
+              <optgroup label="Business — Farm">
+                <option value="Farm Facilities / Capital Equipment">Farm Facilities / Capital Equipment</option>
+                <option value="Chemicals / Fertilizer / Apparatus">Chemicals / Fertilizer / Apparatus</option>
+                <option value="Worker EPF / SOCSO / EIS">Worker EPF / SOCSO / EIS</option>
+                <option value="Farm Operating Costs">Farm Operating Costs</option>
+                <option value="Business Expense (General)">Business Expense (General)</option>
+              </optgroup>
+              <optgroup label="Personal Relief">
+                <option value="Medical">Medical</option>
+                <option value="Education">Education</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="EPF / Insurance">EPF / Insurance</option>
+                <option value="Childcare">Childcare</option>
+              </optgroup>
               <option value="Other">Other</option>
             </select>
+          </div>
+          <div class="full checkbox-row">
+            <input type="checkbox" id="fIsCapital">
+            <label for="fIsCapital" style="margin:0; text-transform:none; letter-spacing:normal; font-family:var(--font-body); font-size:12.5px;">This is a capital item (equipment/structure) — capital allowance applies, not a straight deduction</label>
           </div>
           <div class="full">
             <label>Notes</label>
@@ -392,7 +384,7 @@ footer{ margin-top: 28px; display:flex; justify-content: space-between; align-it
   <div id="entriesList"></div>
 
   <footer>
-    <span class="privacy-note">Synced securely to your account only — nobody else can see this.</span>
+    <span class="privacy-note">Synced securely to your account only — nobody else can see this. Keep original receipts for 7 years per Section 82A.</span>
     <button class="btn btn-ghost" id="exportBtn">Export CSV</button>
   </footer>
 </div>
@@ -410,14 +402,23 @@ footer{ margin-top: 28px; display:flex; justify-content: space-between; align-it
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://yruinnhfowywonjoclkt.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlydWlubmhmb3d5d29uam9jbGt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwMTI2NDcsImV4cCI6MjA5OTU4ODY0N30.7-Rwq5KfN0vTswTRezjnFBachJSdmkm3-cNIlrT0y7c";
+const SUPABASE_URL = "https://yruinnhfowywonjoclkt.supabase.co".trim();
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlydWlubmhmb3d5d29uam9jbGt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwMTI2NDcsImV4cCI6MjA5OTU4ODY0N30.7-Rwq5KfN0vTswTRezjnFBachJSdmkm3-cNIlrT0y7c".trim();
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+if(!SUPABASE_URL.startsWith('http') || SUPABASE_ANON_KEY.length < 20){
+  document.body.innerHTML = '<div style="color:#ede6d6;font-family:monospace;padding:40px;max-width:600px;margin:0 auto;">⚠️ Supabase URL or anon key is missing/invalid. Open this file and check the SUPABASE_URL and SUPABASE_ANON_KEY lines near the top of the script.</div>';
+  throw new Error('Missing Supabase credentials');
+}
 
-const CATEGORIES = ["Medical","Education","Lifestyle","EPF / Insurance","Childcare","Business Expense","Other"];
+const CATEGORIES = [
+  "Farm Facilities / Capital Equipment","Chemicals / Fertilizer / Apparatus","Worker EPF / SOCSO / EIS",
+  "Farm Operating Costs","Business Expense (General)",
+  "Medical","Education","Lifestyle","EPF / Insurance","Childcare","Other"
+];
 let entries = [];
 let activeFilter = "All";
 let currentImage = null;
+let currentItems = [];
 let editingId = null;
 let currentUserId = null;
 let realtimeChannel = null;
@@ -431,13 +432,11 @@ const toast = (msg) => {
 };
 
 /* ---------- Auth ---------- */
-
 function showAuthMsg(msg, type){
   const m = el('authMsg');
   m.textContent = msg;
   m.className = 'auth-msg' + (type ? ' '+type : '');
 }
-
 async function handleSignUp(){
   const email = el('authEmail').value.trim();
   const password = el('authPassword').value;
@@ -445,13 +444,9 @@ async function handleSignUp(){
   showAuthMsg('Creating account…');
   const { data, error } = await db.auth.signUp({ email, password });
   if(error){ showAuthMsg(error.message, 'error'); return; }
-  if(data.session){
-    onLoggedIn(data.session);
-  }else{
-    showAuthMsg('Account created — check your email to confirm, then log in.', 'success');
-  }
+  if(data.session){ onLoggedIn(data.session); }
+  else{ showAuthMsg('Account created — check your email to confirm, then log in.', 'success'); }
 }
-
 async function handleSignIn(){
   const email = el('authEmail').value.trim();
   const password = el('authPassword').value;
@@ -461,7 +456,6 @@ async function handleSignIn(){
   if(error){ showAuthMsg(error.message, 'error'); return; }
   onLoggedIn(data.session);
 }
-
 async function handleLogOut(){
   await db.auth.signOut();
   if(realtimeChannel){ db.removeChannel(realtimeChannel); realtimeChannel = null; }
@@ -472,7 +466,6 @@ async function handleLogOut(){
   el('authEmail').value = ''; el('authPassword').value = '';
   showAuthMsg('');
 }
-
 function onLoggedIn(session){
   currentUserId = session.user.id;
   el('authScreen').style.display = 'none';
@@ -481,34 +474,30 @@ function onLoggedIn(session){
   subscribeRealtime();
   loadEntries();
 }
-
 function subscribeRealtime(){
   if(realtimeChannel) return;
   realtimeChannel = db.channel('receipts-sync-' + currentUserId)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'receipts', filter: `user_id=eq.${currentUserId}` }, ()=>{
-      loadEntries();
-    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'receipts', filter: `user_id=eq.${currentUserId}` }, ()=>{ loadEntries(); })
     .subscribe();
 }
-
 el('signInBtn').addEventListener('click', handleSignIn);
 el('signUpBtn').addEventListener('click', handleSignUp);
 el('logoutBtn').addEventListener('click', handleLogOut);
-
 (async ()=>{
   const { data: { session } } = await db.auth.getSession();
   if(session){ onLoggedIn(session); }
 })();
 
 /* ---------- Data ---------- */
-
 async function loadEntries(){
   try{
     const { data, error } = await db.from('receipts').select('*').order('date', { ascending: false });
     if(error) throw error;
     entries = (data||[]).map(r=>({
       id: r.id, vendor: r.vendor, amount: r.amount, date: r.date,
-      category: r.category, notes: r.notes, image: r.image_url
+      category: r.category, notes: r.notes, image: r.image_url,
+      items: r.items || [], sellerRegNo: r.seller_reg_no || '', sellerAddress: r.seller_address || '',
+      buyerName: r.buyer_name || '', isCapital: !!r.is_capital
     }));
   }catch(e){
     toast("Couldn't reach the cloud — check your connection");
@@ -516,7 +505,6 @@ async function loadEntries(){
   }
   render();
 }
-
 async function uploadImage(dataUrl){
   const res = await fetch(dataUrl);
   const blob = await res.blob();
@@ -526,20 +514,13 @@ async function uploadImage(dataUrl){
   const { data } = db.storage.from('receipt-images').getPublicUrl(fileName);
   return data.publicUrl;
 }
-
 function fmtMoney(n){ return "RM " + Number(n||0).toFixed(2); }
 
-function render(){
-  renderTabs();
-  renderTally();
-  renderEntries();
-}
+function render(){ renderTabs(); renderTally(); renderEntries(); }
 
 function renderTabs(){
   const tabs = ["All", ...CATEGORIES];
-  el('tabs').innerHTML = tabs.map(c =>
-    `<button class="tab ${c===activeFilter?'active':''}" data-cat="${c}">${c}</button>`
-  ).join('');
+  el('tabs').innerHTML = tabs.map(c => `<button class="tab ${c===activeFilter?'active':''}" data-cat="${c}">${c}</button>`).join('');
   document.querySelectorAll('.tab').forEach(btn=>{
     btn.addEventListener('click', ()=>{ activeFilter = btn.dataset.cat; render(); });
   });
@@ -577,11 +558,13 @@ function renderEntries(){
   const sorted = [...list].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
   container.innerHTML = sorted.map(e=>`
     <div class="entry" data-id="${e.id}">
-      <div class="vendor">${escapeHtml(e.vendor||'Untitled')}</div>
+      <div class="vendor">${escapeHtml(e.vendor||'Untitled')}${e.isCapital ? '<span class="capital-badge">Capital</span>' : ''}</div>
       <div class="cat-stamp">${e.category}</div>
       <div class="amount">${fmtMoney(e.amount)}</div>
       <div class="meta">${e.date||'no date'}${e.notes? ' · '+escapeHtml(e.notes) : ''}</div>
       <div></div><div></div>
+      ${(e.sellerRegNo || e.sellerAddress || e.buyerName) ? `<div class="seller-info">${e.sellerRegNo?('Reg: '+escapeHtml(e.sellerRegNo)+' · '):''}${e.sellerAddress?escapeHtml(e.sellerAddress)+' · ':''}${e.buyerName?('Buyer: '+escapeHtml(e.buyerName)):''}</div>` : ''}
+      ${(e.items && e.items.length) ? `<div class="item-list">${e.items.map(it=>`<div class="item-line"><span>${escapeHtml(it.desc||'Item')}</span><span>${fmtMoney(it.amt)}</span></div>`).join('')}</div>` : ''}
       <div class="row-actions">
         ${e.image ? `<img class="entry-thumb" data-view="${e.id}" src="${e.image}" title="View receipt image">` : ''}
         <button data-action="edit">Edit</button>
@@ -590,14 +573,9 @@ function renderEntries(){
       </div>
     </div>
   `).join('');
-  container.querySelectorAll('[data-view]').forEach(img=>{
-    img.addEventListener('click', ()=> openImageModal(img.dataset.view));
-  });
+  container.querySelectorAll('[data-view]').forEach(img=>{ img.addEventListener('click', ()=> openImageModal(img.dataset.view)); });
   container.querySelectorAll('[data-action="download-image"]').forEach(btn=>{
-    btn.addEventListener('click', (ev)=>{
-      const id = ev.target.closest('.entry').dataset.id;
-      downloadEntryImage(id);
-    });
+    btn.addEventListener('click', (ev)=>{ downloadEntryImage(ev.target.closest('.entry').dataset.id); });
   });
   container.querySelectorAll('[data-action="delete"]').forEach(btn=>{
     btn.addEventListener('click', async (ev)=>{
@@ -607,9 +585,7 @@ function renderEntries(){
         if(error) throw error;
         toast("Receipt deleted");
         await loadEntries();
-      }catch(e){
-        toast("Couldn't delete — check your connection");
-      }
+      }catch(e){ toast("Couldn't delete — check your connection"); }
     });
   });
   container.querySelectorAll('[data-action="edit"]').forEach(btn=>{
@@ -622,8 +598,14 @@ function renderEntries(){
       el('fAmount').value = entry.amount||'';
       el('fCategory').value = entry.category||'Other';
       el('fNotes').value = entry.notes||'';
+      el('fSellerReg').value = entry.sellerRegNo||'';
+      el('fSellerAddress').value = entry.sellerAddress||'';
+      el('fBuyerName').value = entry.buyerName||'';
+      el('fIsCapital').checked = !!entry.isCapital;
       currentImage = entry.image || null;
+      currentItems = (entry.items||[]).map(it=>({desc:it.desc||'', amt:it.amt||0}));
       showImageNote(currentImage);
+      renderItemRows();
       editingId = id;
       window.scrollTo({top:0, behavior:'smooth'});
       toast("Editing — save to update");
@@ -633,14 +615,9 @@ function renderEntries(){
 
 function showImageNote(dataUrl){
   const note = el('imageNote');
-  if(dataUrl){
-    el('imageNoteThumb').src = dataUrl;
-    note.classList.add('show');
-  }else{
-    note.classList.remove('show');
-  }
+  if(dataUrl){ el('imageNoteThumb').src = dataUrl; note.classList.add('show'); }
+  else{ note.classList.remove('show'); }
 }
-
 function openImageModal(id){
   const entry = entries.find(e=>e.id===id);
   if(!entry || !entry.image) return;
@@ -648,7 +625,6 @@ function openImageModal(id){
   el('modalDownload').dataset.id = id;
   el('imgModal').classList.add('show');
 }
-
 function downloadEntryImage(id){
   const entry = entries.find(e=>e.id===id);
   if(!entry || !entry.image) return;
@@ -658,26 +634,67 @@ function downloadEntryImage(id){
   a.download = `${safeName}-${entry.date||'undated'}.jpg`;
   a.click();
 }
-
 el('modalClose').addEventListener('click', ()=> el('imgModal').classList.remove('show'));
-el('imgModal').addEventListener('click', (e)=>{
-  if(e.target.id==='imgModal') el('imgModal').classList.remove('show');
-});
-el('modalDownload').addEventListener('click', ()=>{
-  downloadEntryImage(el('modalDownload').dataset.id);
-});
+el('imgModal').addEventListener('click', (e)=>{ if(e.target.id==='imgModal') el('imgModal').classList.remove('show'); });
+el('modalDownload').addEventListener('click', ()=>{ downloadEntryImage(el('modalDownload').dataset.id); });
 
 function escapeHtml(str){
   const d = document.createElement('div');
   d.textContent = str;
   return d.innerHTML;
 }
+function escapeAttr(str){
+  return String(str==null?'':str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
 
+/* ---------- Item rows ---------- */
+function renderItemRows(){
+  const wrap = el('itemsList');
+  if(currentItems.length===0){
+    wrap.innerHTML = `<p class="hint" style="margin:0 0 8px;">No items added yet — add each product/service bought.</p>`;
+  }else{
+    wrap.innerHTML = currentItems.map((it,i)=>`
+      <div class="item-row" data-i="${i}">
+        <input type="text" class="item-desc" placeholder="Item description" value="${escapeAttr(it.desc)}">
+        <input type="number" step="0.01" class="item-amt" placeholder="0.00" value="${it.amt||''}">
+        <button type="button" class="item-remove" data-i="${i}">✕</button>
+      </div>
+    `).join('');
+  }
+  wrap.querySelectorAll('.item-desc').forEach(inp=>{
+    inp.addEventListener('input', e=>{ currentItems[+e.target.closest('.item-row').dataset.i].desc = e.target.value; });
+  });
+  wrap.querySelectorAll('.item-amt').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      currentItems[+e.target.closest('.item-row').dataset.i].amt = parseFloat(e.target.value)||0;
+      updateTotalFromItems();
+    });
+  });
+  wrap.querySelectorAll('.item-remove').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      currentItems.splice(+e.target.dataset.i,1);
+      renderItemRows();
+      updateTotalFromItems();
+    });
+  });
+}
+function updateTotalFromItems(){
+  if(currentItems.length===0) return;
+  const sum = currentItems.reduce((s,it)=> s + (Number(it.amt)||0), 0);
+  el('fAmount').value = sum.toFixed(2);
+}
+el('addItemBtn').addEventListener('click', ()=>{
+  currentItems.push({desc:'', amt: 0});
+  renderItemRows();
+});
+renderItemRows();
+
+/* ---------- Save ---------- */
 el('saveBtn').addEventListener('click', async ()=>{
   const vendor = el('fVendor').value.trim();
   const amount = parseFloat(el('fAmount').value);
-  if(!vendor){ toast("Add a vendor or description first"); return; }
-  if(isNaN(amount) || amount<=0){ toast("Add a valid amount"); return; }
+  if(!vendor){ toast("Add a seller/business name first"); return; }
+  if(isNaN(amount) || amount<=0){ toast("Add a valid total amount"); return; }
 
   el('saveBtn').disabled = true;
   el('saveBtn').textContent = "Saving…";
@@ -686,6 +703,7 @@ el('saveBtn').addEventListener('click', async ()=>{
     if(currentImage && currentImage.startsWith('data:')){
       imageUrl = await uploadImage(currentImage);
     }
+    const cleanItems = currentItems.filter(it => (it.desc && it.desc.trim()) || (it.amt && it.amt>0));
 
     const record = {
       user_id: currentUserId,
@@ -693,7 +711,12 @@ el('saveBtn').addEventListener('click', async ()=>{
       date: el('fDate').value || null,
       category: el('fCategory').value,
       notes: el('fNotes').value.trim(),
-      image_url: imageUrl
+      image_url: imageUrl,
+      items: cleanItems,
+      seller_reg_no: el('fSellerReg').value.trim(),
+      seller_address: el('fSellerAddress').value.trim(),
+      buyer_name: el('fBuyerName').value.trim(),
+      is_capital: el('fIsCapital').checked
     };
 
     if(editingId){
@@ -718,30 +741,25 @@ el('saveBtn').addEventListener('click', async ()=>{
 
 function clearForm(){
   el('fVendor').value=''; el('fDate').value=''; el('fAmount').value='';
-  el('fCategory').value='Medical'; el('fNotes').value='';
+  el('fCategory').value='Chemicals / Fertilizer / Apparatus'; el('fNotes').value='';
+  el('fSellerReg').value=''; el('fSellerAddress').value=''; el('fBuyerName').value='';
+  el('fIsCapital').checked = false;
   el('rawOcrWrap').style.display='none';
   currentImage = null;
+  currentItems = [];
   showImageNote(null);
+  renderItemRows();
   editingId = null;
 }
 el('clearBtn').addEventListener('click', clearForm);
 
+/* ---------- Upload + OCR ---------- */
 const dropzone = el('dropzone');
 dropzone.addEventListener('click', ()=> el('fileInput').click());
-['dragover','dragenter'].forEach(evt=>{
-  dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.add('drag'); });
-});
-['dragleave','drop'].forEach(evt=>{
-  dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.remove('drag'); });
-});
-dropzone.addEventListener('drop', e=>{
-  const file = e.dataTransfer.files[0];
-  if(file) runOcr(file);
-});
-el('fileInput').addEventListener('change', e=>{
-  const file = e.target.files[0];
-  if(file) runOcr(file);
-});
+['dragover','dragenter'].forEach(evt=>{ dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.add('drag'); }); });
+['dragleave','drop'].forEach(evt=>{ dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.remove('drag'); }); });
+dropzone.addEventListener('drop', e=>{ const file = e.dataTransfer.files[0]; if(file) runOcr(file); });
+el('fileInput').addEventListener('change', e=>{ const file = e.target.files[0]; if(file) runOcr(file); });
 
 function compressImage(file, maxWidth=1000, quality=0.72){
   return new Promise((resolve, reject)=>{
@@ -749,10 +767,7 @@ function compressImage(file, maxWidth=1000, quality=0.72){
     const url = URL.createObjectURL(file);
     img.onload = ()=>{
       let w = img.width, h = img.height;
-      if(w > maxWidth){
-        h = Math.round(h * (maxWidth / w));
-        w = maxWidth;
-      }
+      if(w > maxWidth){ h = Math.round(h * (maxWidth / w)); w = maxWidth; }
       const canvas = document.createElement('canvas');
       canvas.width = w; canvas.height = h;
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
@@ -765,39 +780,25 @@ function compressImage(file, maxWidth=1000, quality=0.72){
 }
 
 async function runOcr(file){
-  try{
-    currentImage = await compressImage(file);
-    showImageNote(currentImage);
-  }catch(e){
-    currentImage = null;
-  }
+  try{ currentImage = await compressImage(file); showImageNote(currentImage); }
+  catch(e){ currentImage = null; }
   const status = el('ocrStatus');
   const bar = el('ocrBar');
   status.classList.add('show');
   bar.style.width = '0%';
   try{
-    if(typeof Tesseract === 'undefined'){
-      throw new Error('OCR library unavailable');
-    }
-    if(!currentImage){
-      throw new Error('Image could not be processed');
-    }
+    if(typeof Tesseract === 'undefined'){ throw new Error('OCR library unavailable'); }
+    if(!currentImage){ throw new Error('Image could not be processed'); }
     const ocrPromise = Tesseract.recognize(currentImage, 'eng', {
-      logger: m=>{
-        if(m.status==='recognizing text' && m.progress!=null){
-          bar.style.width = Math.round(m.progress*100)+'%';
-        }
-      }
+      logger: m=>{ if(m.status==='recognizing text' && m.progress!=null){ bar.style.width = Math.round(m.progress*100)+'%'; } }
     });
-    const timeoutPromise = new Promise((_, reject)=>
-      setTimeout(()=> reject(new Error('OCR timed out')), 25000)
-    );
+    const timeoutPromise = new Promise((_, reject)=> setTimeout(()=> reject(new Error('OCR timed out')), 25000));
     const result = await Promise.race([ocrPromise, timeoutPromise]);
     const text = result.data.text || '';
     el('rawOcrText').textContent = text;
     el('rawOcrWrap').style.display = 'block';
     autofillFromText(text);
-    toast("Receipt read — check the fields below");
+    toast("Receipt read — check the fields below, then add itemised items");
   }catch(err){
     toast("Couldn't read the image in time — fill in details by hand");
   }finally{
@@ -805,20 +806,54 @@ async function runOcr(file){
   }
 }
 
+function wordsToNumber(text){
+  const words = text.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);
+  const ones = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+    eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+  const tens = {twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  let total = 0, current = 0, found = false;
+  for(const w of words){
+    if(w in ones){ current += ones[w]; found = true; }
+    else if(w in tens){ current += tens[w]; found = true; }
+    else if(w==='hundred'){ current = (current||1) * 100; found = true; }
+    else if(w==='thousand'){ total += (current||1) * 1000; current = 0; found = true; }
+  }
+  total += current;
+  return found ? total : null;
+}
+
 function autofillFromText(text){
+  const extractedItems = extractItemsFromText(text);
+  const itemsSum = extractedItems.length ? extractedItems.reduce((s,it)=> s + it.amt, 0) : null;
+
   const amountMatches = [...text.matchAll(/(?:RM|MYR)?\s?(\d{1,5}(?:[.,]\d{2}))/gi)].map(m=>parseFloat(m[1].replace(',','.')));
-  const totalLineMatch = text.split('\n').find(l=>/total/i.test(l));
+  const totalLineMatch = text.split('\n').find(l=>/total|jumlah|amount\s*due|grand\s*total|bayaran/i.test(l));
   let amount = null;
-  if(totalLineMatch){
+
+  // 1st choice: Malaysian receipts often spell the total in words,
+  // e.g. "RINGGIT MALAYSIA ONE HUNDRED THIRTY ONLY" — survives OCR noise
+  // far better than a fragile decimal point does
+  const ringgitLine = text.split('\n').find(l=>/ringgit/i.test(l));
+  if(ringgitLine){
+    const wordsPart = ringgitLine.replace(/.*ringgit\s*malaysia/i, '').replace(/only.*/i,'');
+    const wordsTotal = wordsToNumber(wordsPart);
+    if(wordsTotal!=null && wordsTotal>0) amount = wordsTotal;
+  }
+
+  // 2nd choice: a line with "total"/"jumlah"/etc that still has a clean decimal number
+  if(amount==null && totalLineMatch){
     const m = totalLineMatch.match(/(\d{1,5}(?:[.,]\d{2}))/);
     if(m) amount = parseFloat(m[1].replace(',','.'));
   }
-  if(amount==null && amountMatches.length){
-    amount = Math.max(...amountMatches);
-  }
-  if(amount!=null && !el('fAmount').value){
-    el('fAmount').value = amount.toFixed(2);
-  }
+
+  // 3rd choice: sum of the itemised lines — these usually OCR more cleanly
+  // than a bottom "Total" box, since boxes/borders are what usually gets mangled
+  if(amount==null && itemsSum!=null && itemsSum>0){ amount = itemsSum; }
+
+  // last resort: largest clean decimal number found anywhere on the receipt
+  if(amount==null && amountMatches.length){ amount = Math.max(...amountMatches); }
+
+  if(amount!=null && !el('fAmount').value){ el('fAmount').value = amount.toFixed(2); }
 
   const dateMatch = text.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
   if(dateMatch && !el('fDate').value){
@@ -829,10 +864,7 @@ function autofillFromText(text){
   }
 
   const noiseWords = /^(tel|fax|jalan|jln|lot|block|blok|bandar|taman|persiaran|lorong|receipt|invoice|tax invoice|gst|sst|www|http|roc|no)\b/i;
-  const candidateLines = text.split('\n')
-    .map(l=>l.trim())
-    .filter(l=>l.length>2)
-    .slice(0, 10);
+  const candidateLines = text.split('\n').map(l=>l.trim()).filter(l=>l.length>2).slice(0, 10);
   let vendorGuess = null;
   for(const line of candidateLines){
     if(/\b\d{5}\b/.test(line)) continue;
@@ -843,15 +875,47 @@ function autofillFromText(text){
     vendorGuess = cleaned;
     break;
   }
-  if(vendorGuess && !el('fVendor').value){
-    el('fVendor').value = vendorGuess.slice(0,60);
+  if(vendorGuess && !el('fVendor').value){ el('fVendor').value = vendorGuess.slice(0,60); }
+
+  const regMatch = text.match(/\(?\s*(?:ROC|REG|NO)\s*[:.]?\s*(\d{5,15}[A-Z\-]?)\s*\)?/i);
+  if(regMatch && !el('fSellerReg').value){ el('fSellerReg').value = regMatch[1]; }
+
+  if(currentItems.length===0 && extractedItems.length){
+    currentItems = extractedItems;
+    renderItemRows();
+    toast("Items pulled from receipt — please check each one");
   }
 }
 
+function extractItemsFromText(text){
+  const items = [];
+  const lines = text.split('\n');
+  for(const raw of lines){
+    const line = raw.trim();
+    const numbered = line.match(/^(\d{1,2})[.)]\s*(.+)/);
+    if(!numbered) continue;
+    const rest = numbered[2];
+    const amounts = [...rest.matchAll(/\d+\.\d{2}/g)].map(x=>parseFloat(x[0]));
+    if(amounts.length===0) continue;
+    const amt = amounts[amounts.length-1];
+    const descMatch = rest.match(/^([A-Za-z][A-Za-z0-9()&.,'\-\/\s]*?)(?=\s+\d)/);
+    let desc = descMatch ? descMatch[1].trim() : rest.replace(/[\d.]+/g,'').trim();
+    if(desc.length < 2 || desc.length > 60) continue;
+    items.push({ desc, amt });
+  }
+  return items;
+}
+
+/* ---------- Export ---------- */
 el('exportBtn').addEventListener('click', ()=>{
   if(entries.length===0){ toast("No receipts to export yet"); return; }
-  const header = ['Date','Vendor','Category','Amount (RM)','Notes'];
-  const rows = entries.map(e=>[e.date||'', e.vendor||'', e.category||'', Number(e.amount||0).toFixed(2), (e.notes||'').replace(/,/g,';')]);
+  const header = ['Date','Seller','Seller Reg No','Seller Address','Buyer Name','Category','Capital Item','Items','Total (RM)','Notes'];
+  const rows = entries.map(e=>[
+    e.date||'', e.vendor||'', e.sellerRegNo||'', e.sellerAddress||'', e.buyerName||'',
+    e.category||'', e.isCapital?'Yes':'No',
+    (e.items||[]).map(it=>`${it.desc}:${Number(it.amt||0).toFixed(2)}`).join('; '),
+    Number(e.amount||0).toFixed(2), (e.notes||'').replace(/,/g,';')
+  ]);
   const csv = [header, ...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], {type:'text/csv'});
   const url = URL.createObjectURL(blob);
@@ -860,8 +924,6 @@ el('exportBtn').addEventListener('click', ()=>{
   a.click();
   URL.revokeObjectURL(url);
 });
-
-el('fCategory').value = 'Medical';
 </script>
 </body>
 </html>
